@@ -92,9 +92,12 @@ Las memorias de `docs` explican la primera versión de los scripts, así que par
 - **Versión original:** hecha y probada en clase con Windows Server en máquinas virtuales. Las capturas están en `docs`.
 - **Versión actual:** es una reorganización posterior. Los scripts se han probado con los comandos de Windows simulados, pero falta repetir la prueba en un Windows Server real. Haz una instantánea antes de usarla.
 
-## Problema conocido
+## Problemas conocidos
 
-El nombre de usuario se forma con `nombre.apellido`. Si dos personas se llaman igual, la segunda se toma por existente y no se crea: con este CSV se crean 913 usuarios de 1000.
+De los 1000 registros del CSV, 89 se quedan sin cuenta:
+
+- **87 nombres repetidos.** El usuario se forma con `nombre.apellido`. Si dos personas se llaman igual, la segunda se toma por existente y se salta.
+- **2 nombres demasiado largos.** Active Directory admite 20 caracteres como máximo y, por ejemplo, `christopher.hernandez` tiene 21.
 
 ## Autor
 
