@@ -8,11 +8,26 @@ param(
 $creados = 0
 $saltados = 0
 $errores = 0
+$vistos = @{}
+$dominio = (Get-ADDomain).DNSRoot
 
 foreach ($user in Import-Csv -Path $Source -Encoding UTF8) {
     # Nombre de usuario: nombre.apellido
-    # PENDIENTE: si dos personas se llaman igual, la segunda se salta (ver README)
-    $username = "$($user.firstname).$($user.lastname)".ToLower()
+    # Si se repite, se numera: ana.lopez, ana.lopez2, ana.lopez3
+    $base = "$($user.firstname).$($user.lastname)".ToLower()
+    $nombre = "$($user.firstname) $($user.lastname)"
+
+    # Máximo 20 caracteres: se corta a 18 para dejar sitio al número
+    if ($base.Length -gt 18) { $base = $base.Substring(0, 18) }
+
+    $vistos[$base]++
+    $n = $vistos[$base]
+    if ($n -gt 1) {
+        $username = "$base$n"
+        $nombre = "$nombre $n"
+    } else {
+        $username = $base
+    }
     $groupName = "$($user.group)-$($user.OU)"
 
     try {
@@ -23,11 +38,11 @@ foreach ($user in Import-Csv -Path $Source -Encoding UTF8) {
         }
 
         $datos = @{
-            Name                  = "$($user.firstname) $($user.lastname)"
+            Name                  = $nombre
             GivenName             = $user.firstname
             Surname               = $user.lastname
             SamAccountName        = $username
-            UserPrincipalName     = $user.email
+            UserPrincipalName     = "$username@$dominio"
             EmailAddress          = $user.email
             Path                  = "OU=$($user.OU),$DomainDN"
             AccountPassword       = $InitialPassword

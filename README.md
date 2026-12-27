@@ -18,6 +18,22 @@ flowchart LR
     AD --- DC1
 ```
 
+## Resultado
+
+Capturas del laboratorio original, en Windows Server:
+
+**Las cuatro OU, creadas desde el CSV**
+
+![Salida de CreateOU.ps1 con las OU ourense, lugo, vigo y santiago](img/crear-ou.png)
+
+**Los 20 grupos, cada uno en su OU**
+
+![Listado de los 20 grupos con su OU](img/grupos.png)
+
+**Usuarios creados y añadidos a su grupo**
+
+![Salida del script de usuarios](img/usuarios.png)
+
 ## Requisitos
 
 - Dos máquinas virtuales con Windows Server en la misma red interna (por ejemplo, en VirtualBox).
@@ -77,6 +93,7 @@ cd ..\3-limpieza
 | `1-dominio` | Red, nombre y promoción de los controladores de dominio |
 | `2-usuarios` | OU, grupos, usuarios, listados y CSV |
 | `3-limpieza` | Borrado de usuarios y grupos |
+| `img` | Capturas de esta página |
 | `docs` | Memorias originales de clase, con capturas |
 
 Las memorias de `docs` explican la primera versión de los scripts, así que parte del código ha cambiado. También documentan una relación de confianza entre dos bosques, `aso.local` y `local.aso`.
@@ -85,19 +102,14 @@ Las memorias de `docs` explican la primera versión de los scripts, así que par
 
 - **Sin contraseñas en el código:** se piden al ejecutar.
 - **Grupos con el nombre de su OU** (`sistemas-vigo`): el nombre de cuenta de un grupo no se puede repetir en el dominio.
+- **Nombres repetidos:** si dos personas se llaman igual, se numeran (`hailey.hall`, `hailey.hall2`). El número depende del orden del CSV, así que las filas nuevas van al final.
+- **Máximo 20 caracteres:** es el [límite de Active Directory](https://learn.microsoft.com/en-us/windows/win32/adschema/a-sAMAccountName) para el nombre de usuario. Los más largos se recortan.
 - **Se puede ejecutar varias veces:** lo que ya existe se salta.
 
 ## Estado
 
-- **Versión original:** hecha y probada en clase con Windows Server en máquinas virtuales. Las capturas están en `docs`.
-- **Versión actual:** es una reorganización posterior. Los scripts se han probado con los comandos de Windows simulados, pero falta repetir la prueba en un Windows Server real. Haz una instantánea antes de usarla.
-
-## Problemas conocidos
-
-De los 1000 registros del CSV, 89 se quedan sin cuenta:
-
-- **87 nombres repetidos.** El usuario se forma con `nombre.apellido`. Si dos personas se llaman igual, la segunda se toma por existente y se salta.
-- **2 nombres demasiado largos.** Active Directory admite 20 caracteres como máximo y, por ejemplo, `christopher.hernandez` tiene 21.
+- **Versión original:** hecha y probada en clase con Windows Server en máquinas virtuales. Las capturas de esta página son de esa versión.
+- **Versión actual:** es una reorganización posterior. Los scripts se han probado con los comandos de Windows simulados (1000 usuarios creados de 1000), pero falta repetir la prueba en un Windows Server real. Haz una instantánea antes de usarla.
 
 ## Autor
 
