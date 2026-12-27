@@ -8,6 +8,7 @@ $parametros = @{
     DomainName         = "aso.local"
     NetBiosName        = "ASO"
     MachineRole        = "secondary"
+    ScriptInicio       = $PSCommandPath     # Se relanza tras el reinicio
     InterfaceAlias     = "Ethernet 2"       # Compruébalo con Get-NetAdapter
 }
 

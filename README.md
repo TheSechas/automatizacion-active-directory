@@ -35,7 +35,7 @@ Primero en DC01 y, cuando termine, en DC02:
 .\1-dominio\ConfigureDC02.ps1
 ```
 
-El script cambia el nombre, reinicia y continúa al iniciar sesión. Las contraseñas se piden en ese momento.
+El script cambia el nombre, reinicia y continúa al iniciar sesión como administrador. Las contraseñas se piden en ese momento.
 
 > Si clonas una máquina virtual para crear la segunda, ejecuta antes `sysprep /generalize` para que no compartan el mismo SID.
 
@@ -86,6 +86,11 @@ Las memorias de `docs` explican la primera versión de los scripts, así que par
 - **Sin contraseñas en el código:** se piden al ejecutar.
 - **Grupos con el nombre de su OU** (`sistemas-vigo`): el nombre de cuenta de un grupo no se puede repetir en el dominio.
 - **Se puede ejecutar varias veces:** lo que ya existe se salta.
+
+## Estado
+
+- **Versión original:** hecha y probada en clase con Windows Server en máquinas virtuales. Las capturas están en `docs`.
+- **Versión actual:** es una reorganización posterior. Los scripts se han probado con los comandos de Windows simulados, pero falta repetir la prueba en un Windows Server real. Haz una instantánea antes de usarla.
 
 ## Problema conocido
 

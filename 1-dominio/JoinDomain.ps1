@@ -9,6 +9,7 @@ param(
     [Parameter(Mandatory = $true)][string]$DomainName,
     [Parameter(Mandatory = $true)][string]$NetBiosName,
     [Parameter(Mandatory = $true)][ValidateSet("primary", "secondary")][string]$MachineRole,
+    [Parameter(Mandatory = $true)][string]$ScriptInicio,   # Script que se relanza tras el reinicio
     [string]$InterfaceAlias = "Ethernet 2"
 )
 
@@ -17,12 +18,12 @@ $ErrorActionPreference = "Stop"
 # Fase 1: cambiar el nombre y programar la fase 2 para después del reinicio
 if ($env:COMPUTERNAME -ne $Hostname) {
     $KeyPath = "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\RunOnce"
-    # Las contraseñas no se guardan en el registro: se piden en la fase 2
-    $comando = "powershell.exe -NoExit -ExecutionPolicy Bypass -File `"$PSCommandPath`"" +
-        " -Hostname $Hostname -IPAddress $IPAddress -PrefixLength $PrefixLength" +
-        " -DefaultGateway $DefaultGateway -DNSServerAddresses $DNSServerAddresses" +
-        " -DomainName $DomainName -NetBiosName $NetBiosName -MachineRole $MachineRole" +
-        " -InterfaceAlias `"$InterfaceAlias`""
+    # RunOnce admite 260 caracteres como máximo: se relanza ConfigureDC01/02.ps1, que ya tiene los parámetros.
+    # Las contraseñas no se guardan en el registro: se piden en la fase 2.
+    $comando = "powershell.exe -NoExit -ExecutionPolicy Bypass -File `"$ScriptInicio`""
+    if ($comando.Length -gt 260) {
+        throw "La ruta es demasiado larga para RunOnce. Copia la carpeta a una ruta corta, como C:\AD."
+    }
 
     New-ItemProperty -Path $KeyPath -Name JoinDomain -Value $comando -Force | Out-Null
     Rename-Computer -NewName $Hostname -Force
